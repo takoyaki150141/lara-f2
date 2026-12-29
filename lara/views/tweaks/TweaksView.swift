@@ -68,6 +68,8 @@ struct TweaksView: View {
                 .disabled(!mgr.vfsready)
             NavigationLink("App Decrypt", destination: DecryptView())
                 .disabled(!mgr.sbxready)
+            NavigationLink("Dylib Injector", destination: AppInjectorView())
+                .disabled(!mgr.sbxready || !mgr.dsready)
             NavigationLink("3 App Bypass", destination: AppsView())
                 .disabled(!mgr.sbxready)
             NavigationLink("Unblacklist", destination: WhitelistView())

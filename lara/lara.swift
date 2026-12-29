@@ -584,6 +584,11 @@ struct lara: App {
     }
     
     private func handlebg(_ reason: String) {
+        if mgr.injectorHoldBackground {
+            print("[lifecycle] handlebg skipped during injector hold reason=\(reason)")
+            fflush(stdout)
+            return
+        }
         print("[lifecycle] handlebg start reason=\(reason) dsrunning=\(mgr.dsrunning) dsready=\(mgr.dsready) rcready=\(mgr.rcready) inFlight=\(mgr.lifecycleTeardownInFlight)")
         fflush(stdout)
         // Keep the kernel exploit/KRW/socket carrier alive across background,

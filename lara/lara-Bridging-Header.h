@@ -19,6 +19,7 @@
 #import "RemoteCall.h"
 #import "rctest.h"
 #import "decrypt.h"
+#import "inject.h"
 #import "persistence.h"
 #import "ota.h"
 #import "screentime.h"

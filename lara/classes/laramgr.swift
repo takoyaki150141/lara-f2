@@ -133,6 +133,9 @@ final class laramgr: ObservableObject {
     var sceneIsActive = false
     var wasDsReadyBeforeLifecycle = false
     var wasRcReadyBeforeLifecycle = false
+    // Set by the dylib injector while it stays in the background to keep the
+    // kernel carrier and RemoteCall alive for the target app launch.
+    var injectorHoldBackground = false
     private var vfsOpSeq = 0
     private var sbxOpSeq = 0
     var pendingTeardownReason: String?
